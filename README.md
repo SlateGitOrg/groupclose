@@ -159,7 +159,7 @@ The memo also lists the two close issues found over the two years: the DE amount
 .venv/bin/python -m pytest -q
 ```
 
-The 60 tests check the generator (balanced trial balances, deterministic output, FX paths, opening equity exact to the cent), a hand-computed fixture (USD parent, EUR subsidiary, two months, with and without a dividend), the CTA proof and roll-forward continuity for all 120 entity-months, the intercompany classification against `truth.json` (one `timing`, one `amount`, every other row `fx` within $1), eliminations and the consolidated balance sheet for all 24 months, the unmapped-account scenario through the CLI, sqlglot parsing of every SQL file, and byte-identical output across two runs. One test deliberately corrupts the opening CTA and expects the proof to fail for that entity.
+The 60 tests check the generator (balanced trial balances, deterministic output, FX paths, opening equity exact to the cent), a hand-computed fixture (USD parent, EUR subsidiary, two months, with and without a dividend), the CTA proof and roll-forward continuity for all 120 entity-months, the intercompany classification against `truth.json` (one `timing`, one `amount`, every other row `fx` within $1) (`truth.json` is derived from the generator's own flows, the same decomposition the SQL applies, so this checks consistency, not independent truth), eliminations and the consolidated balance sheet for all 24 months, the unmapped-account scenario through the CLI, sqlglot parsing of every SQL file, and byte-identical output across two runs. One test deliberately corrupts the opening CTA and expects the proof to fail for that entity.
 
 ## Project layout
 
